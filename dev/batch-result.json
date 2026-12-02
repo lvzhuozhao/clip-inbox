@@ -1,0 +1,25 @@
+{
+  "total": 50,
+  "processed": 48,
+  "skipped": 0,
+  "duplicated": 2,
+  "failed": 0,
+  "totalSeconds": 77.6,
+  "avgSeconds": 1.6,
+  "promptTokens": 80928,
+  "completionTokens": 7568,
+  "slowest": [
+    {
+      "name": "实测剪藏 48：Obsidian 收藏整理笔记.md",
+      "ms": 2292
+    },
+    {
+      "name": "实测剪藏 37：Obsidian 收藏整理笔记.md",
+      "ms": 2255
+    },
+    {
+      "name": "实测剪藏 07：Obsidian 收藏整理笔记.md",
+      "ms": 2131
+    }
+  ]
+}

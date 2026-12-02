@@ -233,6 +233,9 @@ const DEFAULT_SETTINGS = {
   summaryPrompt: DEFAULT_PROMPT,
   openAfterClip: false,
   licenseKey: '',
+  autoClipEnabled: false,
+  autoClipFile: 'links.md',
+  processedLinks: [],
 };
 
 const BROWSER_HEADERS = {
@@ -356,7 +359,11 @@ class ClipInboxPlugin extends Plugin {
     this.addCommand({ id: 'clip-url', name: '剪藏链接到收件箱', callback: () => this.openUrlModal() });
     this.addCommand({ id: 'clip-clipboard', name: '剪藏剪贴板内容', callback: () => void this.clipClipboard() });
     this.addCommand({ id: 'batch-process', name: '批量整理收件箱（Pro）', callback: () => void this.batchProcess() });
+    this.addCommand({ id: 'process-links-file', name: '处理链接文件（Pro）', callback: () => void this.processLinksFile() });
     this.addSettingTab(new ClipInboxSettingTab(this.app, this));
+
+    this.registerEvent(this.app.vault.on('modify', (file) => this.onLinksFileModified(file)));
+    this.app.workspace.onLayoutReady(() => { void this.processLinksFileIfEnabled(); });
   }
 
   onunload() {}
@@ -514,6 +521,75 @@ class ClipInboxPlugin extends Plugin {
     return data && data.choices && data.choices[0] && data.choices[0].message
       ? String(data.choices[0].message.content || '').trim()
       : '';
+  }
+
+  onLinksFileModified(file) {
+    if (!this.settings.autoClipEnabled) return;
+    if (!file || file.path !== normalizePath(this.settings.autoClipFile)) return;
+    if (this.autoClipBusy) return;
+    if (this.autoClipSkipUntil && Date.now() < this.autoClipSkipUntil) return;
+    if (this.autoClipTimer) clearTimeout(this.autoClipTimer);
+    this.autoClipTimer = setTimeout(() => void this.processLinksFile(), 1500);
+  }
+
+  async processLinksFileIfEnabled() {
+    if (!this.settings.autoClipEnabled) return;
+    const path = normalizePath(this.settings.autoClipFile);
+    if (this.app.vault.getAbstractFileByPath(path)) await this.processLinksFile();
+  }
+
+  async processLinksFile() {
+    if (this.autoClipBusy) return;
+    const path = normalizePath(this.settings.autoClipFile || 'links.md');
+    const file = this.app.vault.getAbstractFileByPath(path);
+    if (!file) {
+      new Notice(`找不到链接文件：${path}，请在设置里确认路径`);
+      return;
+    }
+    if (!(await this.isPro())) {
+      new Notice(`自动剪藏是 Pro 功能。购买后把许可证填入设置即可解锁：${PURCHASE_URL}`, 10000);
+      return;
+    }
+
+    this.autoClipBusy = true;
+    try {
+      const content = await this.app.vault.read(file);
+      const lines = content.split('\n');
+      const processed = new Set(this.settings.processedLinks || []);
+      const remaining = [];
+      let done = 0;
+      let changed = false;
+
+      for (const line of lines) {
+        const url = line.trim();
+        if (!/^https?:\/\//i.test(url)) {
+          remaining.push(line);
+          continue;
+        }
+        if (processed.has(url)) continue;
+        changed = true;
+        try {
+          const article = await this.fetchArticle(url);
+          await this.saveArticle(article);
+          processed.add(url);
+          done += 1;
+        } catch (error) {
+          remaining.push(line);
+          new Notice(`自动剪藏失败：${url}（${error.message}）`, 6000);
+        }
+      }
+
+      this.settings.processedLinks = Array.from(processed).slice(-500);
+      await this.saveSettings();
+
+      if (changed) {
+        this.autoClipSkipUntil = Date.now() + 2000;
+        await this.app.vault.modify(file, remaining.join('\n'));
+      }
+      if (done > 0) new Notice(`自动剪藏完成：${done} 条`);
+    } finally {
+      this.autoClipBusy = false;
+    }
   }
 
   async isPro() {
@@ -773,6 +849,37 @@ class ClipInboxSettingTab extends PluginSettingTab {
           this.plugin.settings.summaryPrompt = value;
           await this.plugin.saveSettings();
         }));
+
+    containerEl.createEl('h3', { text: '自动剪藏（Pro）' });
+
+    new Setting(containerEl)
+      .setName('启用自动剪藏')
+      .setDesc('监听下面的文件，把链接粘进去（每行一个），自动抓取、AI 摘要并入库')
+      .addToggle((toggle) => toggle
+        .setValue(!!this.plugin.settings.autoClipEnabled)
+        .onChange(async (value) => {
+          this.plugin.settings.autoClipEnabled = value;
+          await this.plugin.saveSettings();
+          if (value) await this.plugin.processLinksFileIfEnabled();
+        }));
+
+    new Setting(containerEl)
+      .setName('链接文件')
+      .setDesc('vault 内的相对路径，例如 links.md')
+      .addText((text) => text
+        .setPlaceholder('links.md')
+        .setValue(this.plugin.settings.autoClipFile)
+        .onChange(async (value) => {
+          this.plugin.settings.autoClipFile = value.trim() || 'links.md';
+          await this.plugin.saveSettings();
+        }));
+
+    new Setting(containerEl)
+      .setName('立即处理链接文件')
+      .setDesc('手动触发一次，处理文件里所有未剪藏的链接')
+      .addButton((button) => button
+        .setButtonText('处理')
+        .onClick(() => void this.plugin.processLinksFile()));
   }
 }
 
