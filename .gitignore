@@ -1,0 +1,10 @@
+# secrets — never commit
+dev/license-private.pem
+*.pem
+
+# build / deps
+node_modules/
+.npm-cache/
+
+# packages
+*.zip

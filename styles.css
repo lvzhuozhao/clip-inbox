@@ -1,0 +1,33 @@
+.clip-inbox-url-input,
+.clip-inbox-paste-input,
+.clip-inbox-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.clip-inbox-paste-input {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.clip-inbox-label {
+  display: block;
+  margin: 10px 0 4px;
+  font-weight: 600;
+}
+
+.clip-inbox-hint {
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+.clip-inbox-warn {
+  color: var(--text-error);
+}
+
+.clip-inbox-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 14px;
+}

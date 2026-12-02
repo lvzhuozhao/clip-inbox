@@ -1,0 +1,9 @@
+{
+  "id": "clip-inbox",
+  "name": "剪藏收件箱",
+  "version": "0.3.1",
+  "minAppVersion": "1.4.0",
+  "description": "把网页链接和正文剪藏进 Obsidian 收件箱，可选 AI 摘要与标签，专为中文内容整理设计。",
+  "author": "Clip Inbox",
+  "isDesktopOnly": false
+}
