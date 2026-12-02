@@ -29,6 +29,8 @@ const BROWSER_HEADERS = {
 
 const LICENSE_PUBLIC_KEY = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsfzAm+OkDVgJafFY9NYm8MjopbfbxzCF4zi1BZDGc8Ytxi7jU4YHHzNOSJ77JH5aHeS2RcbS06kfn5WynlJecjACk605ZhcWJBkiknwDmkYbY1BBTvgILbm6WJbk8JoKArG620cn0N+6s4nyywVBBdXObL0oooSsvQzWHA71ZgSgABPWKfHplGzFbmhWNuRM5PeuW4ybr5Ho95bRQWmjKUgwkEDp/f7m4E/Te83GHJXjF/UtABEMaHK+/0t/7LibmxEQw18Dw30p6IBV0rGfJWVzhfQUbjp2c4f600UtZTNBrNERrBGX7238u6aS5XFjXe0XMj7m85x1mBY/JG5sTwIDAQAB';
 
+const PURCHASE_URL = 'https://zhuozhao.gumroad.com/l/ggpqq';
+
 function base64ToArrayBuffer(input) {
   const b64 = String(input).replace(/-/g, '+').replace(/_/g, '/');
   const binary = atob(b64);
@@ -328,7 +330,7 @@ class ClipInboxPlugin extends Plugin {
 
   async batchProcess() {
     if (!(await this.isPro())) {
-      new Notice('批量整理是 Pro 功能，请在设置里填入许可证');
+      new Notice(`批量整理是 Pro 功能。购买后把许可证填入设置即可解锁：${PURCHASE_URL}`, 10000);
       return;
     }
     if (!this.settings.aiEnabled || !this.settings.apiKey) {
@@ -475,6 +477,14 @@ class ClipInboxSettingTab extends PluginSettingTab {
           const ok = await this.plugin.isPro();
           new Notice(ok ? '许可证有效，Pro 功能已解锁' : '许可证无效或已过期');
         }));
+
+    new Setting(containerEl)
+      .setName('购买 Pro')
+      .setDesc('$29 一次性买断，购买后收到许可证，粘贴到上方即可解锁。')
+      .addButton((button) => button
+        .setButtonText('打开购买页')
+        .setCta()
+        .onClick(() => window.open(PURCHASE_URL)));
 
     containerEl.createEl('h3', { text: '基础设置' });
     new Setting(containerEl)

@@ -1,7 +1,7 @@
 {
   "id": "clip-inbox",
   "name": "Clip Inbox",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "minAppVersion": "1.4.0",
   "description": "Clip web pages and pasted text into your inbox, with optional AI summaries and batch triage.",
   "author": "Clip Inbox",
