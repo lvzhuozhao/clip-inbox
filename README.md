@@ -1,8 +1,16 @@
 # 剪藏收件箱（Clip Inbox）
 
+> Clip web pages and pasted text into an Obsidian inbox, with optional AI summaries and batch triage. Built for Chinese content workflows (WeChat articles, Xiaohongshu, Zhihu, generic web pages).
+
+**English summary**: Clip a link or paste text into `Inbox/` with consistent frontmatter (`source`, `clipped`, `author`, `tags`, `status`). Optional AI summary uses your own OpenAI-compatible API key. A paid Pro tier adds batch inbox processing, duplicate detection, and a triage report. The free tier is fully usable without payment.
+
+**Network use**: The plugin fetches the page you ask it to clip. When AI summary is enabled, it sends the article text to the API endpoint you configure, using your own key. No telemetry, no analytics, no ads.
+
+**Pricing**: Free core; optional paid Pro license (offline RSA-signed key, verified locally). No account required.
+
 把网页、链接和粘贴的正文统一收进 Obsidian 的 `Inbox` 文件夹，可选调用你自己的 AI 模型生成摘要和标签。
 
-当前版本：**0.3.0（新增 Pro license 门）**
+当前版本：**0.3.1**
 
 ## 功能
 
