@@ -1,4 +1,4 @@
-# Clip Inbox（剪藏收件箱）
+﻿# Clip Inbox（剪藏收件箱）
 
 > Clip web pages and pasted text into an Obsidian inbox, with optional AI summaries and batch triage. Built for Chinese content workflows (WeChat articles, Xiaohongshu, Zhihu, generic web pages).
 
@@ -10,7 +10,7 @@
 
 把网页、链接和粘贴的正文统一收进 Obsidian 的 `Inbox` 文件夹，可选调用你自己的 AI 模型生成摘要和标签。
 
-当前版本：**0.3.1**
+当前版本：**0.3.2**
 
 ## 功能
 
