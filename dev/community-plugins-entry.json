@@ -3,5 +3,5 @@
   "name": "剪藏收件箱",
   "author": "Clip Inbox",
   "description": "把网页链接和正文剪藏进 Obsidian 收件箱，可选 AI 摘要与标签，支持批量整理中文内容。",
-  "repo": "YOUR_GITHUB_USERNAME/clip-inbox"
+  "repo": "lvzhuozhao/clip-inbox"
 }
