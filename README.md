@@ -1,4 +1,4 @@
-# 剪藏收件箱（Clip Inbox）
+# Clip Inbox（剪藏收件箱）
 
 > Clip web pages and pasted text into an Obsidian inbox, with optional AI summaries and batch triage. Built for Chinese content workflows (WeChat articles, Xiaohongshu, Zhihu, generic web pages).
 

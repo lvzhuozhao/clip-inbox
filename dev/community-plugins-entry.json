@@ -1,7 +1,7 @@
 {
   "id": "clip-inbox",
-  "name": "剪藏收件箱",
+  "name": "Clip Inbox",
   "author": "Clip Inbox",
-  "description": "把网页链接和正文剪藏进 Obsidian 收件箱，可选 AI 摘要与标签，支持批量整理中文内容。",
+  "description": "Clip web pages and pasted text into your Obsidian inbox, with optional AI summaries and batch triage.",
   "repo": "lvzhuozhao/clip-inbox"
 }
