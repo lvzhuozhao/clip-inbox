@@ -59,6 +59,14 @@ node dev/sign-license.mjs user@example.com 365
 - 默认写入 `Inbox/` 文件夹，可在插件设置里改。
 - 抓取失败的链接会提示原因，并打开粘贴框。
 
+## 截图
+
+![Inbox 列表](./assets/screens/inbox-list.png)
+
+![AI 摘要](./assets/screens/note-summary.png)
+
+![整理报告](./assets/screens/triage-report.png)
+
 ## AI 配置
 
 设置 → 剪藏收件箱：

@@ -10,3 +10,7 @@ node_modules/
 *.zip
 
 dev/licenses-batch.txt
+
+assets/screens/inbox.png
+assets/screens/summary.png
+assets/screens/report.png
